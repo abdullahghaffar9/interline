@@ -1,1 +1,1 @@
-{"name":"app","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@fontsource-variable/mona-sans":"^5.3.1","@fontsource/noto-nastaliq-urdu":"^5.3.1","live-captions":"^0.1.0","react":"^19.3.1","react-dom":"^19.3.1"}}
+{"name":"app","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"@fontsource-variable/mona-sans":"^5.3.1","@fontsource/noto-nastaliq-urdu":"^5.3.1","@phosphor-icons/react":"^2.1.10","live-captions":"^0.1.0","react":"^19.3.1","react-dom":"^19.3.1"}}

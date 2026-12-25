@@ -1,6 +1,8 @@
 import { LANGUAGES, type Lang } from 'live-captions';
+import { MicrophoneIcon, MicrophoneSlashIcon, VideoCameraIcon, VideoCameraSlashIcon } from '@phosphor-icons/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Phase } from '../captions.js';
+import { go } from '../main.js';
 
 const ALL = Object.entries(LANGUAGES) as [Lang, (typeof LANGUAGES)[Lang]][];
 
@@ -17,6 +19,49 @@ export function LanguagePicker({ label, value, onChange, not }: { label: string;
       </select>
     </label>
   );
+}
+
+/** Two people, each with a line of text: the same mark as the tab icon. */
+export function Brand() {
+  return (
+    <a href="/" className="brand" onClick={(e) => { e.preventDefault(); go('/'); }}>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M0 7a7 7 0 0 1 7-7h8v24H7l-7 8Z" fill="#ffbf2e" /><path d="M17 0h8a7 7 0 0 1 7 7v25l-7-8h-8Z" fill="#1f45d6" /><path d="M5 9h6M5 15h6" stroke="#101c33" strokeWidth="3" /><path d="M21 9h6M21 15h6" stroke="#fff" strokeWidth="3" /></svg>
+      Interline
+    </a>
+  );
+}
+
+/** The microphone and camera switches, the same before and during a call. */
+export function MediaButtons({ mic, video, onChange }: { mic: boolean; video: boolean; onChange: (mic: boolean, video: boolean) => void }) {
+  return (
+    <>
+      <button type="button" className="round" aria-pressed={!mic} onClick={() => onChange(!mic, video)}>{mic ? <MicrophoneIcon weight="fill" /> : <MicrophoneSlashIcon weight="fill" />}<span>{mic ? 'Mute' : 'Unmute'}</span></button>
+      <button type="button" className="round" aria-pressed={!video} onClick={() => onChange(mic, !video)}>{video ? <VideoCameraIcon weight="fill" /> : <VideoCameraSlashIcon weight="fill" />}<span>{video ? 'Camera off' : 'Camera on'}</span></button>
+    </>
+  );
+}
+
+/** Moves with the microphone, so people can see they are being heard before they join. */
+export function MicLevel({ stream }: { stream: MediaStream }) {
+  const bar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const context = new AudioContext();
+    const analyser = context.createAnalyser();
+    context.createMediaStreamSource(stream).connect(analyser);
+    const samples = new Float32Array(analyser.fftSize);
+    let frame = 0;
+    let shown = 0;
+    const tick = () => {
+      analyser.getFloatTimeDomainData(samples);
+      const loud = Math.min(1, Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length) * 7);
+      shown = Math.max(loud, shown * 0.9);
+      if (bar.current) bar.current.style.transform = `scaleX(${shown})`;
+      frame = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => { cancelAnimationFrame(frame); void context.close(); };
+  }, [stream]);
+  return <p className="level"><span><i ref={bar} /></span>Say something to test your microphone</p>;
 }
 
 /** Text in its own language, script and direction. */

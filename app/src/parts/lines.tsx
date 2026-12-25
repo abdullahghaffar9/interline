@@ -59,7 +59,7 @@ export function Transcript({ lines, names }: { lines: readonly Line[]; names: { 
         <button className="button small" onClick={save} disabled={!lines.some((l) => l.final)}>Save as text</button>
       </header>
       <div className="scroll">
-        {lines.length === 0 && <p className="quiet">Say something. Your words will be written here, and nowhere else.</p>}
+        {lines.length === 0 && <p className="quiet">Say something and your words will be written here.</p>}
         {lines.map((l) => (
           <article key={l.id} className={l.mine ? 'mine' : 'theirs'}>
             <h3>{l.mine ? names.me : names.peer}{l.delayMs !== undefined && <span> {seconds(l.delayMs)}</span>}</h3>
