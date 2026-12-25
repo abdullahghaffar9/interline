@@ -12,8 +12,10 @@ export interface ListenerEvents {
 }
 
 export async function bestEngine(): Promise<Engine> {
-  const gpu = (navigator as { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
-  return (await gpu?.requestAdapter().catch(() => null)) ? 'webgpu' : 'wasm';
+  const { gpu } = navigator as { gpu?: { requestAdapter(): Promise<{ info?: { isFallbackAdapter?: boolean } } | null> } };
+  const adapter = await gpu?.requestAdapter().catch(() => null);
+  // Without a graphics chip some browsers offer an imitation, which is far slower than running on the processor.
+  return adapter && !adapter.info?.isFallbackAdapter ? 'webgpu' : 'wasm';
 }
 
 /** Listens to a microphone, or any other audio stream, and reports what was said. Audio never leaves the device. */
