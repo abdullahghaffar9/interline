@@ -25,8 +25,17 @@ async function person(name, lang, wav) {
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(`${name}: ${e.message}`));
   page.on('console', (m) => m.type() === 'error' && errors.push(`${name}: ${m.text()}`));
+  people.push({ name, page });
   return { browser, context, page, name };
 }
+
+const people = [];
+process.on('uncaughtException', async (e) => {
+  console.error(e.message);
+  for (const { name, page } of people) console.error(`\n${name} saw:`, await page.evaluate(() => ['.statuses', '.transcript .scroll'].map((q) => document.querySelector(q)?.innerText.replace(/\n+/g, ' | ') || `(nothing in ${q})`)).catch(String));
+  console.error('\nConsole errors:', errors);
+  process.exit(1);
+});
 
 const sam = await person('Sam', 'en', english);
 const carmen = await person('Carmen', 'es', spanish);
@@ -57,7 +66,7 @@ say('ok  speech and translation ready on both sides');
 const translated = (p) => p.page.waitForFunction(() => {
   const done = [...document.querySelectorAll('.transcript article.theirs')].filter((a) => a.querySelector('h3 span') && a.querySelector('.target'));
   return done.length >= 2 && done.map((a) => a.innerText);
-}, undefined, { timeout: 60_000 }).then((h) => h.jsonValue());
+}, undefined, { timeout: 150_000 }).then((h) => h.jsonValue()); // Slow machines without a graphics chip need this long.
 const [forSam, forCarmen] = await Promise.all([translated(sam), translated(carmen)]);
 say('ok  each reads the other in their own language');
 console.log('\nSam reads:\n' + forSam.join('\n') + '\n\nCarmen reads:\n' + forCarmen.join('\n') + '\n');
