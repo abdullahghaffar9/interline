@@ -71,4 +71,6 @@ It runs on Cloudflare's free plan.
 
 Speech: [Whisper](https://github.com/openai/whisper) through [Transformers.js](https://github.com/huggingface/transformers.js), with [Silero VAD](https://github.com/snakers4/silero-vad). Translation: [Mozilla's Firefox models and engine](https://github.com/mozilla/translations) (MPL-2.0). Sample voices: [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). Built with help from Claude Code.
 
+Made by [Abdullah Ghaffar](https://abdullahghaffar.vercel.app). [How I made it](https://abdullahghaffar.vercel.app/interline)
+
 MIT licence, except the files in `packages/live-captions/vendor`, which keep Mozilla's.
