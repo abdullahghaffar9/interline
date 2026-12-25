@@ -1,0 +1,5 @@
+{
+  "extends": "../packages/live-captions/tsconfig.json",
+  "compilerOptions": { "lib": ["ES2023"], "types": ["@cloudflare/workers-types"], "noImplicitOverride": true },
+  "include": ["worker"]
+}

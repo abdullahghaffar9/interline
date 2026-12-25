@@ -1,0 +1,32 @@
+{
+  "clips": 80,
+  "gpu": "NVIDIA RTX 4050",
+  "note": "French and Urdu use a larger speech model, which makes fewer mistakes but takes longer.",
+  "languages": [
+    {
+      "lang": "en",
+      "wer": 12.3,
+      "medianMs": 958
+    },
+    {
+      "lang": "es",
+      "wer": 16.8,
+      "medianMs": 993
+    },
+    {
+      "lang": "de",
+      "wer": 18.4,
+      "medianMs": 824
+    },
+    {
+      "lang": "fr",
+      "wer": 5.6,
+      "medianMs": 2209
+    },
+    {
+      "lang": "ur",
+      "wer": 24.7,
+      "medianMs": 3175
+    }
+  ]
+}
