@@ -57,7 +57,7 @@ export function Solo() {
             <button className="button primary big" disabled={camera?.state === 'asking'}>
               {camera?.state === 'asking' ? 'Waiting for your browser' : <><VideoCameraIcon weight="fill" /> Turn on camera and start</>}
             </button>
-            <p className="quiet">Your camera and voice stay on this computer. Only the language models are downloaded, and only the first time.</p>
+            <p className="quiet">Your camera and voice stay on this computer. The first time, about 240 MB of language models are downloaded, which can take a few minutes.</p>
           </form>
         </main>
       </div>
